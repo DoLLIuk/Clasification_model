@@ -18,10 +18,10 @@ CLASSES_PATH = os.path.join(BASE_DIR, "saved_model", "classes.json")
 
 def standardize_like_keras(text: str) -> str:
     """
-    Приблизительно как TextVectorization(standardize="lower_and_strip_punctuation"):
+    Approximately the same as TextVectorization(standardize="lower_and_strip_punctuation"):
     - lowercase
-    - пунктуацию -> пробел
-    - лишние пробелы убрать
+    - replace punctuation with spaces
+    - collapse repeated whitespace
     """
     text = text.lower()
     text = re.sub(r"[^\w\s]", " ", text, flags=re.UNICODE)  # убрать пунктуацию
@@ -80,7 +80,7 @@ def main():
     print("PAD id:", pad_id, "UNK id:", unk_id)
 
     while True:
-        text = input("\nВведите текст (--- для выхода): ").strip()
+        text = input("\nEnter text (--- to exit): ").strip()
         if text == "---":
             break
 
@@ -96,7 +96,7 @@ def main():
         probs = interpreter.get_tensor(out_index)[0]  # (num_classes,)
 
         best = int(np.argmax(probs))
-        print(f"🔮 Предсказано: {classes[best]} ({probs[best]*100:.2f}%)")
+        print(f"🔮 Predicted: {classes[best]} ({probs[best]*100:.2f}%)")
 
         for cls, p in sorted(zip(classes, probs * 100), key=lambda t: t[1], reverse=True):
             print(f"  {cls}: {p:.2f}%")

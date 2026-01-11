@@ -87,8 +87,8 @@ def train_and_export_core():
     class_to_id = {c: i for i, c in enumerate(classes)}
     y = np.array([class_to_id[l] for l in labels], dtype=np.int32)
 
-    print("Классы:", classes)
-    print("Всего примеров:", len(texts))
+    print("Classes:", classes)
+    print("Total examples:", len(texts))
     print("Counts:", df["category"].value_counts().to_dict())
 
     # -------- stratified split 85/15 --------
